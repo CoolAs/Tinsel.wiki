@@ -6,6 +6,8 @@ Below is an explanation of the whole tokenizer stage of the tinsel compiler.
 
 ***
 
+### Boilerplating - TokenType & Token
+
 The first file of interest [TokenType.tnl](http://github.com/CoolAs/Tinsel/blob/master/src/Tokenizer/TokenType.tnl) contains an enum of all the possible token types that are available in tinsel, along with their textual representation in comments to the side. 
 
 [Token.tnl](http://github.com/CoolAs/Tinsel/blob/master/src/Tokenizer/Token.tnl) defines the Token type. The token type simply holds a set of variables that describe a Token that as been read. The token class also has a `print(IOStream)` method, which prints information about a Token into an IOStream. The definitions of the major components of the Token class is below for reference.
@@ -29,6 +31,18 @@ Most TokenTypes correspond directly to a textual representation. In these cases,
 <table>
 <tr><th>Token</th><th>Use of str</th><th>Use of value</th><th>Meaning</th></tr>
 <tr><td>TOKEN_COMMENT</td><td>Holds the string of the comment text</td><td>Always 0.</td><td>Used to comment code, has no meaning to the compiler.</td></tr>
-<tr><td>TOKEN_DOC_COMMENT</td><td>Holds the string of the comment text</td><td>64 if //@<br> 47 if /// (ASCII character of the last character)</td><td>Used to comment code, is also parsed by a documentor.</td></tr>
-<tr>
+<tr><td>TOKEN_DOC_COMMENT</td><td>Holds the string of the comment text</td><td>64 if //@<br> 47 if ///<br>(ASCII value of the last character)</td><td>Used to comment code, is also parsed by a documentor, has no meaning to the compiler</td></tr>
+<tr><td>TOKEN_STRING_LIT</td><td>Holds the string of the string literal</td><td>Always 0.</td><td></td></tr>
+<tr><td>TOKEN_CHAR_LIT</td><td>Holds a string representation of the character</td><td>Holds the character code of the char literal.</td><td></td></tr>
+<tr><td>TOKEN_INT_LIT</td><td>Always ""</td><td>Holds the integer representation of the literal</td><td></td></tr>
+<tr><td>TOKEN_NAME</td><td>String of the name parsed</td><td>Always 0</td><td>A token type used to represent strings that could not be matched to any other tokens. They are used for variable names for instance. They can consist of [a-zA-Z0-9_]</td></tr>
+<tr><td>TOKEN_ENDOFSTREAM</td><td>Always ""</td><td>Always 0</td><td>A token type returned at the end of a file, or if the token stream has not been opened. Should not appear in .ttok files</td></tr>
+<tr><td>TOKEN_ERROR</td><td>Always ""</td><td>Potentially an error code, but currently always 0. (as of 2016-02-28)</td><td>Returned after an error has occured. Will be returned on subsequent requests, until the token stream is closed</td></tr>
+<tr><td>TOKEN_UNKNOWN</td><td>Always ""</td><td>Always 0</td><td>Returned when a token could not be matched</td></tr>
 </table>
+
+***
+
+### TokenStream
+
+; TODO
