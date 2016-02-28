@@ -28,6 +28,7 @@ The first file of interest [TokenType.tnl](http://github.com/CoolAs/Tinsel/blob/
 Most TokenTypes correspond directly to a textual representation. In these cases, `str` and `value` are set to "" and 0 respectively. The table below describes their use for other cases.
 <table>
 <tr><th>Token</th><th>Use of str</th><th>Use of value</th><th>Meaning</th></tr>
-<tr><td>TOKEN_COMMENT</td><td>Holds the string literal of the comment</td><td>Always 0.</td><td>Used to comment code, has no meaning to the compiler.</td></tr>
+<tr><td>TOKEN_COMMENT</td><td>Holds the string of the comment text</td><td>Always 0.</td><td>Used to comment code, has no meaning to the compiler.</td></tr>
+<tr><td>TOKEN_DOC_COMMENT</td><td>Holds the string of the comment text</td><td>64 if //@<br> 47 if /// (ASCII character of the last character)</td><td>Used to comment code, is also parsed by a documentor.</td></tr>
 <tr>
 </table>
