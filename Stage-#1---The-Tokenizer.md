@@ -65,9 +65,12 @@ The TokenStream (located in [TokenStream.tnl](https://github.com/CoolAs/Tinsel/b
 	/// True if the stream reader has found whitespace between the last word character
 	bool found_whitespace;
 
-### Misc. functions
+### Helper functions
 The functions `bool open(String filename)` and `bool close()` initialize and reset these variables respectively to ensure that the Stream is in a valid state. The function `Token getToken()` matches the next token in the stream, and returns it. These three functions are the only publically accessable methods in the TokenStream class.
 
 The next function of interest is most likely `void safe_getchar()`, which obtains the next character in the stream, skips whitespace, and maintains the linenum and lookahead. Due to these extra capabilities, the function is used all throughout TokenStream instead of `Stream.getchar()`, except in a few notable cases. 
 
-There are three other notable boilerplate functions, two of these `void print_error(String error_string, int linenum)` and `void print_warning(String warn_string, int linenum)` are quite self explanatory - they simply print error and warning messages in a more user friendly mannor. The last boiler plate function - `void unecape_lookahead()` reads and simplifies string escape codes like `\n` or `\t`.
+The function `s32 parse_integer_literal(int base)` serves to parse integer literals in binary, decimal and hex, as this functionality is not provided by the most basic stdlib used in the tinsel C++ environment. 
+
+There are three other notable helper functions, two of these `void print_error(String error_string, int linenum)` and `void print_warning(String warn_string, int linenum)` are quite self explanatory - they simply print error and warning messages in a more user friendly mannor. The last boiler plate function - `void unecape_lookahead()` reads and simplifies string escape codes like `\n` or `\t`.
+
