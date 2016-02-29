@@ -74,3 +74,21 @@ The function `s32 parse_integer_literal(int base)` serves to parse integer liter
 
 There are three other notable helper functions, two of these `void print_error(String error_string, int linenum)` and `void print_warning(String warn_string, int linenum)` are quite self explanatory - they simply print error and warning messages in a more user friendly mannor. The last boiler plate function - `void unecape_lookahead()` reads and simplifies string escape codes like `\n` or `\t`.
 
+### Strong Tokens
+
+Strong Tokens are the tokens in tinsel that seperate other tokens without the need for whitespace. They are usually non-alphanumeric - IE: symbols. The function `bool attempt_match_strong_token(TokenType type)` attempts to match a strong token, returning true if successful. The `type` variable is modified to the matched type. There are two main types of strong tokens, ones that consist of a single character, and ones that consist of two characters. These two cases are pased slightly differently, with an example of each case depicted below.
+
+		if (lookahead=='(')
+			type = TOKEN_OBRACKET;
+		else if (lookahead=='=')
+		{
+			type = TOKEN_ASSIGN;
+			safe_getchar();
+			if (lookahead=='=' && found_whitespace==false)
+			{
+				type = TOKEN_EQUAL;
+				safe_getchar();
+			}
+			return true;
+		}
+
