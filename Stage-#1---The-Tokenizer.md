@@ -1,4 +1,4 @@
-## Stage #1 - The Tokenizer
+# Stage #1 - The Tokenizer
 
 The tokenizer is the first stage in the compilation of a tinsel program. It reads a tinsel program's source code, and identifies keywords, giving them to the next stages in the compiler.
 
@@ -6,7 +6,7 @@ Below is an explanation of the whole tokenizer stage of the tinsel compiler.
 
 ***
 
-### Boilerplating - TokenType & Token
+## Boilerplating - TokenType & Token
 
 The first file of interest [TokenType.tnl](http://github.com/CoolAs/Tinsel/blob/master/src/Tokenizer/TokenType.tnl) contains an enum of all the possible token types that are available in tinsel, along with their textual representation in comments to the side. 
 
@@ -43,7 +43,7 @@ Most TokenTypes correspond directly to a textual representation. In these cases,
 
 ***
 
-### TokenStream
+## TokenStream
 
 The TokenStream (located in [TokenStream.tnl](https://github.com/CoolAs/Tinsel/blob/master/src/Tokenizer/TokenStream.tnl)) is the core of the tokenizer. It opens .tnl files, parses and matches tokens, and fills in Token objects. There are only a few variables that describe the internal state, which are described below.
 
@@ -64,3 +64,9 @@ The TokenStream (located in [TokenStream.tnl](https://github.com/CoolAs/Tinsel/b
 	u32 linenum;
 	/// True if the stream reader has found whitespace between the last word character
 	bool found_whitespace;
+
+### Boilerplating functions
+
+The functions `bool open(String filename)` and `bool close()` initialize and reset these variables respectively to ensure that the Stream is in a valid state. The function `Token getToken()` matches the next token in the stream, and returns it. These three functions are the only publically accessable methods in the TokenStream class.
+
+The next function of interest is most likely `void safe_getchar()`, which obtains the next character in the stream, skips whitespace, and maintains the linenum and lookahead. Due to these extra capabilities, the function is used all throughout TokenStream instead of `Stream.getchar()`, except in a few notable cases. There are three other notable boilerplate functions, two of these `void print_error(String error_string, int linenum)` and `void print_warning(String warn_string, int linenum)` are quite self explanatory - they simply print error and warning messages in a more user friendly mannor. The last boiler plate function - `void unecape_lookahead()` reads and simplifies string escape codes like `\n` or `\t`.
