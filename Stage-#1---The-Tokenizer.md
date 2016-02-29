@@ -45,4 +45,22 @@ Most TokenTypes correspond directly to a textual representation. In these cases,
 
 ### TokenStream
 
-; TODO
+The TokenStream (located in [TokenStream.tnl](https://github.com/CoolAs/Tinsel/blob/master/src/Tokenizer/TokenStream.tnl)) is the core of the tokenizer. It opens .tnl files, parses and matches tokens, and fills in Token objects. There are only a few variables that describe the internal state, which are described below.
+
+
+	/// The file stream of the .tnl input file
+	File Stream;
+
+	/// True if the input file has been opened
+	bool _open = false;
+	/// True if an error has occured
+	bool _error = false;
+	/// Holds the original filename of the input file
+	String _filename;
+
+	/// A lookahead, for the next character
+	s32 lookahead;	
+	/// The current line number
+	u32 linenum;
+	/// True if the stream reader has found whitespace between the last word character
+	bool found_whitespace;
