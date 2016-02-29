@@ -94,7 +94,16 @@ Strong Tokens are the tokens in tinsel that seperate other tokens without the ne
 
 
 ### String Tokens
-; TODO
+The function `bool attempt_match_string_token(TokenType type, String str_token)` attempts to match a string to a string token type (tokens consisting of only alphanumeric characters). It returns true if a string token was matched, and false if a token could not be matched. In this case, the TokenStream will return the string as a TOKEN_NAME type Token. Matching these tokens is very straight forward, an example of string token matching is below.
+
+    bool attempt_match_string_token(TokenType type, String str_token)
+    {
+        if (str_token.compare("u8"))
+            type = TOKEN_U8;
+        ...
+        else return false;
+        return true;
+    }
 
 ### getToken() function
 ; TODO
