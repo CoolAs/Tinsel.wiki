@@ -113,10 +113,4 @@ Comments are handled a little strangely in the tinsel tokenizer. The function `a
 Integer literals are next parsed. The tokenizer simply looks at the lookahead character to check that it is in the range '0' to '9'. If so, the base is calculated and `parse_integer_literal` is called to do the actual parsing. Names and String tokens are parsed at the same time. A String object (of maximum length 256) is filled until whitespace or a non alphanumeric character (excluding _) is found. Then if the string could not be match as a string token, it is returned will a filled str parameter as a TOKEN_NAME object. String literals and char literals are parsed in much the same way, simply quitting when the respective closing tag is found. Strings can have a maximum length of 512 characters, and char literals can have a maximum length of 1 character. If all token matching fails, `getToken` calls safe_getchar(), ignoring the current character and returns an TOKEN_UNKNOWN token.
 
 
-## Standalone Tokenizer
-; TODO
-
-## Unit tests
-; TODO
-
 The complete source for the tinsel tokenizer can be found [here](https://github.com/CoolAs/Tinsel/tree/master/src/Tokenizer)
